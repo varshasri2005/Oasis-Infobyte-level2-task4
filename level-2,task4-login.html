@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Login Authentication</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #eef2f3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .container {
+    background: #ffffff;
+    padding: 25px;
+    width: 350px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    font-size: 14px;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    background: #4caf50;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+
+  button:hover {
+    background: #43a047;
+  }
+
+  .link {
+    text-align: center;
+    margin-top: 10px;
+    color: #2196f3;
+    cursor: pointer;
+  }
+
+  .secure {
+    text-align: center;
+  }
+
+  .logout {
+    background: #f44336;
+    margin-top: 15px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="registerPage">
+  <h2>Register</h2>
+  <input type="text" id="regUser" placeholder="Username">
+  <input type="password" id="regPass" placeholder="Password">
+  <button onclick="register()">Register</button>
+  <div class="link" onclick="showLogin()">Already have an account? Login</div>
+</div>
+
+<div class="container" id="loginPage" style="display:none;">
+  <h2>Login</h2>
+  <input type="text" id="loginUser" placeholder="Username">
+  <input type="password" id="loginPass" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<div class="container secure" id="securePage" style="display:none;">
+  <h2>Welcome!</h2>
+  <p>You have successfully logged in.</p>
+  <p>This is a secured page.</p>
+  <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<script>
+  function register() {
+    const user = document.getElementById("regUser").value;
+    const pass = document.getElementById("regPass").value;
+
+    if (user === "" || pass === "") {
+      alert("Please fill all fields");
+      return;
+    }
+
+    localStorage.setItem("username", user);
+    localStorage.setItem("password", pass);
+    alert("Registration successful!");
+    showLogin();
+  }
+
+  function login() {
+    const user = document.getElementById("loginUser").value;
+    const pass = document.getElementById("loginPass").value;
+
+    const storedUser = localStorage.getItem("username");
+    const storedPass = localStorage.getItem("password");
+
+    if (user === storedUser && pass === storedPass) {
+      document.getElementById("loginPage").style.display = "none";
+      document.getElementById("securePage").style.display = "block";
+    } else {
+      alert("Invalid username or password");
+    }
+  }
+
+  function logout() {
+    document.getElementById("securePage").style.display = "none";
+    document.getElementById("loginPage").style.display = "block";
+  }
+
+  function showLogin() {
+    document.getElementById("registerPage").style.display = "none";
+    document.getElementById("loginPage").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
